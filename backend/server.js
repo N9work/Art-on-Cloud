@@ -12,7 +12,7 @@ app.use(cors());
 app.use(express.json());
 
 // ตั้งค่า MongoDB connection (แก้ URL ตามของคุณ)
-const MONGO_URL = process.env.MONGO_URL || 'mongodb://localhost:27017/image_gallery';
+const MONGO_URL = process.env.MONGO_URL || 'mongodb://user:password@localhost:27017/image_gallery?authSource=image_gallery';
 mongoose.connect(MONGO_URL, { useNewUrlParser: true, useUnifiedTopology: true })
   .then(()=> console.log('Mongo connected'))
   .catch(err => console.error('Mongo connect error', err));
@@ -73,4 +73,4 @@ app.delete('/api/images/:id', async (req, res) => {
 });
 
 const PORT = process.env.PORT || 4000;
-app.listen(PORT, ()=> console.log(`Server listening ${PORT}`));
+app.listen(PORT, '0.0.0.0', () => console.log(`Server listening on port ${PORT}`));
